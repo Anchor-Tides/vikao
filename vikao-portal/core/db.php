@@ -6,6 +6,7 @@ function _pdo(array $c): PDO {
         PDO::ATTR_EMULATE_PREPARES => true, PDO::ATTR_STRINGIFY_FETCHES => false,
     ]);
     $pdo->exec("SET time_zone = '" . (new DateTime())->format('P') . "'");
+    $pdo->exec("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
     return $pdo;
 }
 function db(): PDO { static $p; return $p ??= _pdo(config('db')); }

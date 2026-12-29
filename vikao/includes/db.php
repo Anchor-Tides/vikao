@@ -14,6 +14,7 @@ function db(): PDO {
         PDO::ATTR_STRINGIFY_FETCHES  => false,
     ]);
     $pdo->exec("SET time_zone = '" . (new DateTime())->format('P') . "'");
+    $pdo->exec("SET SESSION sql_mode = (SELECT REPLACE(@@sql_mode, 'ONLY_FULL_GROUP_BY', ''))");
     return $pdo;
 }
 
