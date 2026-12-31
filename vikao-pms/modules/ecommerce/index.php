@@ -7,7 +7,7 @@ $pending = $s['listings_pending'] ?? 0;
 $events = eall("SELECT * FROM pms_events WHERE status <> 'acknowledged' ORDER BY id DESC LIMIT 10");
 $recent = eall("SELECT o.order_number, o.amount_paid, o.status, o.created_at, o.contact_name, JSON_UNQUOTE(JSON_EXTRACT(o.listing_snapshot, '$.title')) AS title FROM orders o ORDER BY o.id DESC LIMIT 8");
 $daily = eall("SELECT DATE(created_at) d, COUNT(*) n FROM listings WHERE created_at >= DATE_SUB(CURDATE(), INTERVAL 30 DAY) GROUP BY d ORDER BY d");
-$actions = '<a class="vk-btn-ghost" target="_blank" href="' . e(ecom_url()) . '"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open vikao.io</a>' . (can('ecommerce.official') ? '<a class="vk-btn-accent" href="' . e(page('ecommerce/push')) . '"><i class="fa-solid fa-crown"></i>Post official listing</a>' : '');
+$actions = '<a class="vk-btn-ghost" target="_blank" href="' . e(ecom_url()) . '"><i class="fa-solid fa-arrow-up-right-from-square"></i>Open vikao.io</a>' . (can('ecommerce.official') ? '<a class="vk-btn-accent" href="' . e(page('ecommerce/official')) . '"><i class="fa-solid fa-crown"></i>Official listings</a>' : '');
 ?>
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
   <?= ui_stat('fa-hourglass-half', 'Ads awaiting review', num($pending), $pending ? 'red' : 'slate', null, page('ecommerce/listings', ['status' => 'pending'])) ?>

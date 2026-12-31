@@ -29,7 +29,6 @@
         <li><a class="hover:text-amber-400" href="<?= url('my-listings.php') ?>">My listings</a></li>
         <li><a class="hover:text-amber-400" href="<?= url('orders.php') ?>">My orders</a></li>
         <li><a class="hover:text-amber-400" href="<?= url('chats.php') ?>">Chats</a></li>
-        <li><a class="hover:text-amber-400" href="<?= url('pms/index.php') ?>">Vikao PMS (staff)</a></li>
       </ul>
     </div>
     <div class="md:col-span-4">

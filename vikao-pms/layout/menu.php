@@ -60,7 +60,8 @@ const PMS_MENU = [
         'ecommerce/listings' => ['Ad moderation', 'fa-list-check', 'ecommerce.moderate'],
         'ecommerce/accounts' => ['Accounts', 'fa-user-group', 'ecommerce.accounts'],
         'ecommerce/orders'   => ['Orders & payments', 'fa-bag-shopping', 'ecommerce.view'],
-        'ecommerce/push'     => ['Post official listing', 'fa-crown', 'ecommerce.official'],
+        'ecommerce/official' => ['Official listings', 'fa-crown', 'ecommerce.official'],
+        'ecommerce/push'     => ['Publish managed unit', 'fa-crown', 'ecommerce.official'],
         'ecommerce/api'      => ['Marketplace API', 'fa-plug', 'ecommerce.integrations'],
     ]],
     ['Reports', 'fa-chart-pie', [
@@ -82,6 +83,7 @@ const PMS_MENU = [
 ];
 /** Detail pages not in the sidebar, with their permission */
 const PMS_ROUTES_EXTRA = [
+    'ecommerce/official-form' => 'ecommerce.official',
     'property/property' => 'property.properties.view', 'property/unit' => 'property.properties.view', 'property/party' => 'property.parties.view',
     'billing/lease' => 'billing.leases.view', 'billing/lease-new' => 'billing.leases.manage', 'billing/invoice' => 'billing.invoices.view', 'billing/invoice-edit' => 'billing.invoices.create',
     'finance/remittance' => 'finance.remittances.manage', 'finance/statement' => 'finance.statements.view', 'finance/payment' => 'finance.payments.view',

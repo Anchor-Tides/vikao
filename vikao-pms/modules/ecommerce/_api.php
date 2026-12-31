@@ -30,6 +30,18 @@ return [
         $q = '%' . trim((string)input('q', '')) . '%';
         json_ok(['items' => array_map(fn($r) => ['id' => (int)$r['id'], 'label' => $r['full_name'] ?: $r['name'], 'sub' => $r['level'] ?? ''], eall("SELECT id, name, full_name, level FROM locations WHERE name LIKE ? OR full_name LIKE ? ORDER BY CHAR_LENGTH(full_name) LIMIT 20", [$q, $q]))]);
     }],
+    'official-save' => ['ecommerce.official', function () {
+        require_once VK_ROOT . '/core/integrations/ecommerce_official.php';
+        eo_save();
+        json_ok(['redirect' => page('ecommerce/official')], 'Official listing saved.');
+    }],
+    'official-toggle' => ['ecommerce.official', function () {
+        $l = eone("SELECT id, status FROM listings WHERE id = ? AND is_official = 1", [(int)input_int('id')]);
+        if (!$l) json_fail('Official listing not found.', 404);
+        $to = $l['status'] === 'active' ? 'closed' : 'active';
+        eq("UPDATE listings SET status = ?, closed_at = IF(? = 'closed', NOW(), NULL) WHERE id = ?", [$to, $to, $l['id']]);
+        json_ok([], $to === 'active' ? 'Listing published.' : 'Listing unpublished.');
+    }],
     'push-unit' => ['ecommerce.official', function () {
         $d = validate($_POST, ['unit_id' => 'required', 'title' => 'required|min:10', 'description_html' => 'required', 'price' => 'required|numeric', 'category_slug' => 'required', 'ecom_location_id' => 'required']);
         $photos = [];

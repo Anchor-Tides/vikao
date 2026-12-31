@@ -1,6 +1,6 @@
 <?php
 if (!defined('APP_ROOT')) require __DIR__ . '/includes/bootstrap.php';
-$officialMode = $officialMode ?? false;   // true when included from pms/post.php
+$officialMode = false;   // official listings are managed in the PMS app
 $me = require_login();
 
 /* ---------- edit mode prefill ---------- */

@@ -101,7 +101,7 @@ function complete_payment(array $payment, bool $success, string $resultCode = '0
             'customer' => ['name' => $order['contact_name'], 'email' => $order['contact_email'], 'phone' => $order['contact_phone'], 'preferred_contact' => $order['preferred_contact'], 'viewing_date' => $order['preferred_viewing_date']],
         ]);
         // 4) notify official store owners
-        if ($off = official_user_id()) notify($off, 'order_received', 'New reservation ' . $order['order_number'], $order['contact_name'] . ' reserved "' . ($snap['title'] ?? '') . '"', 'fa-bag-shopping', url('pms/index.php'));
+        if ($off = official_user_id()) notify($off, 'order_received', 'New reservation ' . $order['order_number'], $order['contact_name'] . ' reserved "' . ($snap['title'] ?? '') . '"', 'fa-bag-shopping', url('notifications.php'));
         return one("SELECT * FROM payments WHERE id = ?", [$p['id']]);
     });
 }
